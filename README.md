@@ -38,13 +38,17 @@ pip install -r requirements.txt
 
 **3. Download the Dataset**
 Download the **Kaggle ASL Alphabet dataset**: [Link to Dataset](https://www.kaggle.com/datasets/grassknoted/asl-alphabet)
-Extract the dataset so the folder structure looks like this:
+Extract the downloaded dataset directly into the project root. The nested folder structure (created automatically upon extraction) should look like this:
 ```
-data/
+kaggle_asl_dataset/
+├── asl_alphabet_test/
+│   └── asl_alphabet_test/
+│       └── (test images)
 └── asl_alphabet_train/
-    ├── A/  (3000 images)
-    ├── B/
-    └── ...
+    └── asl_alphabet_train/
+        ├── A/  (3000 images)
+        ├── B/
+        └── ...
 ```
 
 **4. Configuration**
@@ -54,14 +58,17 @@ data/
 
 The primary script for the ablation study is `main.py`. It trains the SVMs, performs evaluations, measures timing, and generates results.
 
-```bash
-# 1. Full Experiment
-# Trains all 5 variants, evaluates them across conditions, and generates all plots.
-python main.py
+> [!IMPORTANT]
+> **We strongly recommend running a quick test first!** Cross-validation for SVMs can take a significant amount of time. Use the `--skip_cv` flag to verify your setup is working before running the full experiment.
 
-# 2. Quick Test Run
+```bash
+# 1. Quick Test Run (Recommended First)
 # Skip the cross-validation for the C parameter (defaults to C=1). Faster for debugging.
 python main.py --skip_cv
+
+# 2. Full Experiment
+# Trains all 5 variants, evaluates them across conditions, and generates all plots.
+python main.py
 
 # 3. Specific Variants Only
 # Run the pipeline only for selected variants (e.g., A, C, and E).
